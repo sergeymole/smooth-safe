@@ -17,3 +17,7 @@
 /config.toml
 /crash.txt
 /taskbar.txt
+
+# Python packaging helpers
+__pycache__/
+*.pyc

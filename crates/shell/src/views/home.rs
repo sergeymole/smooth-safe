@@ -728,6 +728,7 @@ mod tests {
     fn many_notifications_do_not_push_the_button_to_clear_them_out_of_sight() {
         let easel = Easel::new();
         let mut st = state();
+        st.cfg.home.notifications = true;
         st.tab = Tab::Notes;
         let clear = |out: &Out| out.spots.iter().find(|s| matches!(s.act, Act::NotesClear)).map(|s| s.r);
         let ctx = screen(1080.0);
@@ -742,6 +743,7 @@ mod tests {
     fn older_ones_of_a_sender_wait_behind_the_newest() {
         let easel = Easel::new();
         let (ctx, mut st) = (screen(1080.0), state());
+        st.cfg.home.notifications = true;
         st.tab = Tab::Notes;
         st.notes = notes(5);
         assert_eq!(st.note_rows().len(), 5, "one sender needs no group");
@@ -765,6 +767,7 @@ mod tests {
     #[test]
     fn the_list_grows_with_what_waits_in_it() {
         let mut st = state();
+        st.cfg.home.notifications = true;
         let list = |st: &State, h: f32| parts(st, screen(h)).list.unwrap();
         let few = size(&st, screen(1080.0)).1;
         assert_eq!(list(&st, 1080.0), LIST);

@@ -1814,6 +1814,7 @@ pub mod tests {
     #[test]
     fn an_app_wears_the_badge_of_one_of_its_windows() {
         let mut st = with(vec![]);
+        st.cfg.bar.badges = true;
         let task = |id: &str, windows: &[isize]| Task { id: id.into(), windows: windows.to_vec(), pinned: true };
         let b = Bitmap::new(1, 1, vec![255; 4]);
         st.badges.insert(11, b.clone());

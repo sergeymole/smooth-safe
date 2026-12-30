@@ -1,0 +1,236 @@
+[general]
+language = "auto"
+name = ""
+size = 100.0
+replace_taskbar = false
+win_key = false
+alt_tab = false
+media_keys = false
+clips_key = false
+search_key = false
+clock = "auto"
+week = "auto"
+calendar = "gregorian"
+second_calendar = "off"
+welcomed = false
+updates = false
+
+[look]
+theme = "auto"
+glass = "live"
+tint = 0.62
+shadows = 100.0
+corners = 100.0
+border = "normal"
+accent = ""
+font = ""
+animations = "windows"
+style = "springy"
+speed = "normal"
+marquee = true
+saving = "windows"
+album_colour = true
+
+[bar]
+edge = "bottom"
+order = [
+    "disk",
+    "memory",
+    "cpu",
+    "status",
+    "pill",
+    "apps",
+    "ai",
+]
+left = []
+right = []
+locked = false
+all_screens = true
+apps_on = "everywhere"
+floating_panels = false
+hide = "never"
+edge_glow = true
+line = false
+on_alert = false
+reserve_space = true
+distance = 8.0
+backing = "off"
+icon_size = 26.0
+magnify = true
+growth = 1.4
+hop = true
+round_icons = false
+recycle_bin = false
+middle_click_closes = false
+several = "next"
+wheel = "nothing"
+marks = "dots"
+recent = 0
+titles = false
+labels = true
+jumps = true
+badges = false
+previews = "always"
+peek = false
+meters = "full"
+disk = "free"
+drive = ""
+adapter = ""
+bits = false
+desktops = "dots"
+scrolling = "volume"
+gpu = "load"
+card = ""
+hidden_apps = []
+always_show = []
+start_button = "smooth"
+tray_pins = []
+tray_order = []
+by_tray = []
+tray_hidden = []
+tray_arrow = false
+
+[bar.screens]
+
+[bar.icons]
+
+[bar.profiles]
+
+[switcher]
+place = "middle"
+by_click = false
+this_screen = false
+same_app = false
+
+[quick]
+tiles = [
+    "network",
+    "bluetooth",
+    "sound",
+    "power",
+    "quiet",
+    "focus",
+    "theme",
+    "screenshot",
+    "colour-picker",
+    "night-light",
+    "cast",
+    "accessibility",
+]
+percent = false
+all_screens = false
+chime = false
+drives = true
+
+[status]
+seconds = false
+date = "day"
+two_lines = false
+calendar = false
+hidden = []
+battery_percent = "always"
+devices = false
+keyboard = "auto"
+keyboard_pill = true
+
+[pill]
+at_rest = "greeting"
+words = ""
+brightness = true
+changes = false
+music = true
+quiet = []
+keys = true
+progress = false
+player = false
+lyrics = false
+
+[home]
+media = true
+new_songs = false
+timer = true
+stash = true
+todo = true
+notifications = false
+calendar = true
+focus_minutes = 25
+break_minutes = 0
+timers = [
+    5,
+    15,
+]
+remind_minutes = 0
+ring = false
+
+[weather]
+units = "celsius"
+air = false
+
+[search]
+engine = "google"
+own = ""
+files = true
+everything = false
+windows_start = false
+start_at = "pill"
+start_size = "normal"
+pinned = true
+recent = false
+places = false
+all_apps = true
+apps_as = "grid"
+folders = false
+hidden = []
+
+[alerts]
+do_not_disturb = false
+quiet_shared = true
+in_pill = false
+card = "off"
+only_ours = false
+flashing = false
+screen = "all"
+codes = false
+over_full = false
+seconds = 6
+agents = "off"
+copilot = "off"
+opencode = "off"
+shots = false
+downloads = false
+muted = []
+no_flash = []
+
+[games]
+step_aside = true
+exes = []
+
+[feeds]
+github = ""
+calendars = []
+clipboard = false
+skip_secrets = true
+forget_days = 0
+remember = 150
+
+[ai]
+t3 = false
+claude = false
+codex = false
+ask_claude = false
+ask_codex = false
+orca = false
+sources = []
+number = "fullest"
+both = false
+count = "left"
+detail = "rings"
+grouped = false
+warn = true
+
+[ai.accounts]
+
+[tools]
+task_manager = ""
+file_manager = ""
+settings = ""

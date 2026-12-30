@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ico binary
+# Preserve vendored hashes on all platforms (including Git checkout).
+vendor/** -text
+*.webp binary
+*.jpg binary
+*.png binary

@@ -1,0 +1,44 @@
+# Modified 2026-12-30. Manual artifact build, deliberately no release publishing.
+name: Build candidate artifacts (x64 MSVC)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.101.0 --profile minimal --target x86_64-pc-windows-msvc
+      - name: Build both flavors separately
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -Type Directory -Path dist | Out-Null
+          foreach ($mode in @('Preview','Safe')) {
+            $env:CARGO_TARGET_DIR = "target-$mode"
+            $features = @()
+            if ($mode -eq 'Preview') { $features = @('--features','preview-only') }
+            cargo +1.101.0 build --release --locked --offline -p smooth-shell --target x86_64-pc-windows-msvc @features
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Copy-Item "$env:CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/smooth.exe" "dist/Smooth-$mode.exe"
+            if (-not (Test-Path "dist/Smooth-$mode.exe")) { throw 'Missing executable' }
+          }
+      - name: Archive corresponding source and package
+        shell: pwsh
+        run: |
+          git archive --format=zip --output=dist/Smooth-Safe-CI-source.zip HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/package_ci.py --dist dist --commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smooth-safe-x64-msvc-candidates
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

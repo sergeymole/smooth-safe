@@ -1,0 +1,19 @@
+/target/
+*.pdb
+/out/
+
+# Publication preparation 2026-12-30
+/target-*/
+/dist/
+/release-local/
+*.exe
+*.zip
+*.log
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+/config.toml
+/crash.txt
+/taskbar.txt

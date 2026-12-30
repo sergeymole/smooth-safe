@@ -1,0 +1,26 @@
+# Modified 2026-12-30. Read-only checks; no release or secret usage.
+name: Windows CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the selected Rust toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal --target x86_64-pc-windows-msvc
+      - name: Test the native workspace
+        run: cargo +1.101.0 test --workspace --locked --offline --target x86_64-pc-windows-msvc
+      - name: Test Preview feature
+        run: cargo +1.101.0 test --locked --offline -p smooth-shell --features preview-only --target x86_64-pc-windows-msvc

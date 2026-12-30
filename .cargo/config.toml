@@ -1,0 +1,11 @@
+# The C runtime goes into the program. Without this it asks for VCRUNTIME140.dll, which a fresh Windows does not have.
+# A RUSTFLAGS variable replaces these flags, so it has to name them too.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-Ctarget-feature=+crt-static"]
+
+# Modified 2026-12-30 for the publication candidate; use the audited locked vendor tree.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
